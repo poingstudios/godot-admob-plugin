@@ -23,7 +23,7 @@
 extends EditorExportPlugin
 
 const PLUGIN_NAME := "mintegral"
-var _dependency_library := ["com.google.ads.mediation:mintegral:17.2.21.0"]
+var _dependency_library := ["com.google.ads.mediation:mintegral:17.2.31.0"]
 
 
 func _supports_platform(platform: EditorExportPlatform) -> bool:
