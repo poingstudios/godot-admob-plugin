@@ -24,27 +24,40 @@
 package com.poingstudios.godot.admob.mediation.bidmachine
 
 import io.bidmachine.BidMachine
+import io.bidmachine.model.ConsentData
 import org.godotengine.godot.Godot
 import org.godotengine.godot.plugin.UsedByGodot
 
 @Suppress("unused") // Instantiated by Android via AndroidManifest (AAR / Godot plugin)
 class PoingGodotAdMobBidMachine(godot: Godot?) : org.godotengine.godot.plugin.GodotPlugin(godot) {
+    private var gdprApplies: Boolean? = null
+    private var gdprConsent: Boolean? = null
+
     override fun getPluginName(): String {
         return this::class.simpleName.toString()
     }
 
+    private fun applyConsentData() {
+        val builder = ConsentData.Builder()
+        gdprApplies?.let { builder.setGdprApplies(it) }
+        gdprConsent?.let { builder.setGdprConsent(it) }
+        BidMachine.setConsentData(builder.build())
+    }
+
     @UsedByGodot
     fun set_subject_to_gdpr(subjectToGdpr: Boolean) {
-        BidMachine.setSubjectToGDPR(subjectToGdpr)
+        gdprApplies = subjectToGdpr
+        applyConsentData()
     }
 
     @UsedByGodot
     fun set_consent_status(consentStatus: Boolean) {
-        BidMachine.setConsentStatus(consentStatus)
+        gdprConsent = consentStatus
+        applyConsentData()
     }
 
     @UsedByGodot
     fun set_us_privacy_string(usPrivacyString: String) {
-        BidMachine.setUSPrivacyString(usPrivacyString)
+        // US Privacy string setter was removed in BidMachine SDK 4.0.0.
     }
 }
