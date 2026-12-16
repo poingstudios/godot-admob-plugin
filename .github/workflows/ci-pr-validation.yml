@@ -562,6 +562,10 @@ jobs:
 
     - name: Patch Xcode Project for SPM
       run: |
+        if [ ! -f platforms/godot_editor/exports/ios/admob_spm/Package.swift ]; then
+          echo "Native Godot SPM used (no admob_spm package generated); skipping pbxproj patch."
+          exit 0
+        fi
         cat << 'EOF' > patch_pbxproj.py
         import sys
         import os
@@ -741,6 +745,10 @@ jobs:
 
     - name: Patch Xcode Project for SPM
       run: |
+        if [ ! -f platforms/godot_editor/exports/ios/admob_spm/Package.swift ]; then
+          echo "Native Godot SPM used (no admob_spm package generated); skipping pbxproj patch."
+          exit 0
+        fi
         cat << 'EOF' > patch_pbxproj.py
         import sys
         import os
