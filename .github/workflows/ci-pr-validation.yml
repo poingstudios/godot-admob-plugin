@@ -101,7 +101,7 @@ jobs:
         path: |
           platforms/ios/build
           platforms/ios/bin/static_libraries
-        key: ios-build-${{ needs.detect-latest.outputs.godot_version }}-${{ hashFiles('platforms/ios/SConstruct', 'platforms/ios/src/**') }}
+        key: ios-build-${{ needs.detect-latest.outputs.godot_version }}-${{ hashFiles('platforms/ios/SConstruct', 'platforms/ios/src/**', 'platforms/ios/scripts/**') }}
         restore-keys: |
           ios-build-${{ needs.detect-latest.outputs.godot_version }}-
           ios-build-
@@ -110,7 +110,6 @@ jobs:
       uses: actions/setup-python@v7
       with:
         python-version: '3.x'
-        architecture: 'x64'
 
     - name: Configuring Python packages
       run: |
@@ -120,7 +119,7 @@ jobs:
       uses: actions/cache@v6
       with:
         path: platforms/ios/.build
-        key: spm-${{ hashFiles('platforms/ios/Package.swift', 'platforms/ios/Package.resolved') }}
+        key: spm-${{ hashFiles('platforms/ios/Package.swift', 'platforms/ios/Package.resolved', 'platforms/ios/src/**/config/*.gd') }}
         restore-keys: |
           spm-
 
@@ -321,12 +320,10 @@ jobs:
       with:
         path: |
           ~/.nuget/packages
-          platforms/godot_editor/.godot/mono
           platforms/godot_editor/obj
         key: dotnet-build-${{ runner.os }}-${{ needs.detect-latest.outputs.godot_version }}-${{ hashFiles('platforms/godot_editor/**/*.cs', 'platforms/godot_editor/**/*.csproj', 'platforms/godot_editor/**/*.sln') }}
         restore-keys: |
           dotnet-build-${{ runner.os }}-${{ needs.detect-latest.outputs.godot_version }}-
-          dotnet-build-${{ runner.os }}-
 
     - name: Download Godot (.NET) & Android Export Templates
       run: |
@@ -551,14 +548,14 @@ jobs:
     - name: Import Project Resources
       working-directory: platforms/godot_editor
       run: |
-        timeout 120 /Applications/Godot.app/Contents/MacOS/Godot --headless --import --quit || true
+        perl -e 'alarm 120; exec @ARGV' -- /Applications/Godot.app/Contents/MacOS/Godot --headless --import --quit || true
 
     - name: Export Godot Sample Project
       working-directory: platforms/godot_editor
       run: |
         mkdir -p exports/ios
         /Applications/Godot.app/Contents/MacOS/Godot --headless --export-debug "iOS" exports/ios/AdMobSample.xcodeproj || true
-        test -d exports/ios/AdMobSample.xcodeproj || { echo "::error::Xcode project was not generated"; exit 1; }
+        test -f exports/ios/AdMobSample.xcodeproj/project.pbxproj || { echo "::error::Xcode project was not generated"; exit 1; }
 
     - name: Patch Xcode Project for SPM
       run: |
@@ -595,45 +592,44 @@ jobs:
       uses: actions/cache@v6
       with:
         path: platforms/godot_editor/exports/ios/build_output/SourcePackages
-        key: ios-spm-${{ needs.detect-latest.outputs.godot_version }}-${{ hashFiles('platforms/ios/Package.resolved') }}
+        key: ios-spm-gdscript-${{ needs.detect-latest.outputs.godot_version }}-${{ hashFiles('platforms/ios/Package.resolved', 'platforms/ios/src/**/config/*.gd') }}
         restore-keys: |
-          ios-spm-${{ needs.detect-latest.outputs.godot_version }}-
-          ios-spm-
+          ios-spm-gdscript-${{ needs.detect-latest.outputs.godot_version }}-
+          ios-spm-gdscript-
 
-    - name: Build and Package Test Simulator App
+    - name: Build and Package Test iOS App
       working-directory: platforms/godot_editor/exports/ios
       run: |
         xcodebuild build \
           -project AdMobSample.xcodeproj \
           -scheme AdMobSample \
           -configuration Debug \
-          -sdk iphonesimulator \
+          -sdk iphoneos \
           -derivedDataPath build_output \
           ARCHS=arm64 \
           ONLY_ACTIVE_ARCH=NO \
           EXCLUDED_ARCHS=x86_64 \
           CODE_SIGNING_ALLOWED=NO \
           CODE_SIGNING_REQUIRED=NO \
-          CODE_SIGN_IDENTITY="" \
-          AD_HOC_CODE_SIGNING_ALLOWED=YES
+          CODE_SIGN_IDENTITY=""
         
-        APP_PATH=$(find build_output/Build/Products/Debug-iphonesimulator -name "*.app" -type d | head -n 1)
+        APP_PATH=$(find build_output/Build/Products/Debug-iphoneos -name "*.app" -type d | head -n 1)
         
         if [ -z "$APP_PATH" ]; then
           echo "::error::Could not find .app file in build_output. Build might have failed."
           exit 1
         fi
         
-        APP_NAME=$(basename "$APP_PATH")
-        cp -R "$APP_PATH" ./
-        zip -qr "AdMobAddon-iOS-Simulator-GDScript-v${{ needs.detect-latest.outputs.godot_version }}.zip" "$APP_NAME"
-        rm -rf "$APP_NAME"
+        mkdir -p Payload
+        cp -R "$APP_PATH" Payload/
+        zip -qr "AdMobAddon-iOS-GDScript-v${{ needs.detect-latest.outputs.godot_version }}.ipa" Payload
+        rm -rf Payload
 
-    - name: Upload Simulator App artifact
+    - name: Upload iOS App artifact
       uses: actions/upload-artifact@v7
       with:
-        name: AdMobAddon-iOS-Simulator-GDScript-v${{ needs.detect-latest.outputs.godot_version }}-${{ github.event.pull_request.head.sha }}
-        path: platforms/godot_editor/exports/ios/*.zip
+        name: AdMobAddon-iOS-GDScript-v${{ needs.detect-latest.outputs.godot_version }}-${{ github.event.pull_request.head.sha }}
+        path: platforms/godot_editor/exports/ios/*.ipa
         retention-days: 14
 
   build-ipa-csharp:
@@ -654,12 +650,10 @@ jobs:
       with:
         path: |
           ~/.nuget/packages
-          platforms/godot_editor/.godot/mono
           platforms/godot_editor/obj
         key: dotnet-build-${{ runner.os }}-${{ needs.detect-latest.outputs.godot_version }}-${{ hashFiles('platforms/godot_editor/**/*.cs', 'platforms/godot_editor/**/*.csproj', 'platforms/godot_editor/**/*.sln') }}
         restore-keys: |
           dotnet-build-${{ runner.os }}-${{ needs.detect-latest.outputs.godot_version }}-
-          dotnet-build-${{ runner.os }}-
 
     - name: Download Godot (.NET) & iOS Export Templates
       run: |
@@ -734,14 +728,15 @@ jobs:
       working-directory: platforms/godot_editor
       run: |
         sed -i '' 's|run/main_scene="uid://0esyp38ds6yg"|run/main_scene="res://addons/admob/csharp/sample/MainCSharpExample.tscn"|' project.godot
-        timeout 120 /Applications/Godot.app/Contents/MacOS/Godot --headless --import --quit || true
+        perl -e 'alarm 120; exec @ARGV' -- /Applications/Godot.app/Contents/MacOS/Godot --headless --import --quit || true
 
     - name: Export Godot Sample Project
       working-directory: platforms/godot_editor
       run: |
+        rm -rf .godot/mono/temp
         mkdir -p exports/ios
         /Applications/Godot.app/Contents/MacOS/Godot --headless --export-debug "iOS" exports/ios/AdMobSample.xcodeproj || true
-        test -d exports/ios/AdMobSample.xcodeproj || { echo "::error::Xcode project was not generated"; exit 1; }
+        test -f exports/ios/AdMobSample.xcodeproj/project.pbxproj || { echo "::error::Xcode project was not generated"; exit 1; }
 
     - name: Patch Xcode Project for SPM
       run: |
@@ -778,45 +773,44 @@ jobs:
       uses: actions/cache@v6
       with:
         path: platforms/godot_editor/exports/ios/build_output/SourcePackages
-        key: ios-spm-csharp-${{ needs.detect-latest.outputs.godot_version }}-${{ hashFiles('platforms/ios/Package.resolved') }}
+        key: ios-spm-csharp-${{ needs.detect-latest.outputs.godot_version }}-${{ hashFiles('platforms/ios/Package.resolved', 'platforms/ios/src/**/config/*.gd') }}
         restore-keys: |
           ios-spm-csharp-${{ needs.detect-latest.outputs.godot_version }}-
           ios-spm-csharp-
 
-    - name: Build and Package Test Simulator App
+    - name: Build and Package Test iOS App
       working-directory: platforms/godot_editor/exports/ios
       run: |
         xcodebuild build \
           -project AdMobSample.xcodeproj \
           -scheme AdMobSample \
           -configuration Debug \
-          -sdk iphonesimulator \
+          -sdk iphoneos \
           -derivedDataPath build_output \
           ARCHS=arm64 \
           ONLY_ACTIVE_ARCH=NO \
           EXCLUDED_ARCHS=x86_64 \
           CODE_SIGNING_ALLOWED=NO \
           CODE_SIGNING_REQUIRED=NO \
-          CODE_SIGN_IDENTITY="" \
-          AD_HOC_CODE_SIGNING_ALLOWED=YES
+          CODE_SIGN_IDENTITY=""
         
-        APP_PATH=$(find build_output/Build/Products/Debug-iphonesimulator -name "*.app" -type d | head -n 1)
+        APP_PATH=$(find build_output/Build/Products/Debug-iphoneos -name "*.app" -type d | head -n 1)
         
         if [ -z "$APP_PATH" ]; then
           echo "::error::Could not find .app file in build_output. Build might have failed."
           exit 1
         fi
         
-        APP_NAME=$(basename "$APP_PATH")
-        cp -R "$APP_PATH" ./
-        zip -qr "AdMobAddon-iOS-Simulator-CSharp-v${{ needs.detect-latest.outputs.godot_version }}.zip" "$APP_NAME"
-        rm -rf "$APP_NAME"
+        mkdir -p Payload
+        cp -R "$APP_PATH" Payload/
+        zip -qr "AdMobAddon-iOS-CSharp-v${{ needs.detect-latest.outputs.godot_version }}.ipa" Payload
+        rm -rf Payload
 
-    - name: Upload Simulator App artifact
+    - name: Upload iOS App artifact
       uses: actions/upload-artifact@v7
       with:
-        name: AdMobAddon-iOS-Simulator-CSharp-v${{ needs.detect-latest.outputs.godot_version }}-${{ github.event.pull_request.head.sha }}
-        path: platforms/godot_editor/exports/ios/*.zip
+        name: AdMobAddon-iOS-CSharp-v${{ needs.detect-latest.outputs.godot_version }}-${{ github.event.pull_request.head.sha }}
+        path: platforms/godot_editor/exports/ios/*.ipa
         retention-days: 14
 
 
