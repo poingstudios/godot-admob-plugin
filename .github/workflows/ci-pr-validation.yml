@@ -162,7 +162,7 @@ jobs:
         GODOT_VERSION=${{ needs.detect-latest.outputs.godot_version }}
         DOWNLOAD_VERSION="${GODOT_VERSION%.0}"
         # Download and install Godot Editor binary
-        curl -sSL "https://github.com/godotengine/godot/releases/download/${DOWNLOAD_VERSION}-stable/Godot_v${DOWNLOAD_VERSION}-stable_linux.x86_64.zip" -o godot.zip
+        curl -fsSL "https://github.com/godotengine/godot/releases/download/${DOWNLOAD_VERSION}-stable/Godot_v${DOWNLOAD_VERSION}-stable_linux.x86_64.zip" -o godot.zip
         unzip -q godot.zip
         mv Godot_v${DOWNLOAD_VERSION}-stable_linux.x86_64 /usr/local/bin/godot
         chmod +x /usr/local/bin/godot
@@ -170,7 +170,7 @@ jobs:
 
         # Download and selectively extract only Android export templates (saves 1GB disk/cache overhead)
         mkdir -p ~/.local/share/godot/export_templates/${DOWNLOAD_VERSION}.stable
-        curl -sSL "https://github.com/godotengine/godot/releases/download/${DOWNLOAD_VERSION}-stable/Godot_v${DOWNLOAD_VERSION}-stable_export_templates.tpz" -o templates.tpz
+        curl -fsSL "https://github.com/godotengine/godot/releases/download/${DOWNLOAD_VERSION}-stable/Godot_v${DOWNLOAD_VERSION}-stable_export_templates.tpz" -o templates.tpz
         unzip -q -j templates.tpz "templates/android_*" "templates/version.txt" -d ~/.local/share/godot/export_templates/${DOWNLOAD_VERSION}.stable/
         rm -f templates.tpz
 
@@ -333,7 +333,7 @@ jobs:
         GODOT_VERSION=${{ needs.detect-latest.outputs.godot_version }}
         DOWNLOAD_VERSION="${GODOT_VERSION%.0}"
         # Download and install Godot .NET Editor binary
-        curl -sSL "https://github.com/godotengine/godot/releases/download/${DOWNLOAD_VERSION}-stable/Godot_v${DOWNLOAD_VERSION}-stable_mono_linux_x86_64.zip" -o godot.zip
+        curl -fsSL "https://github.com/godotengine/godot/releases/download/${DOWNLOAD_VERSION}-stable/Godot_v${DOWNLOAD_VERSION}-stable_mono_linux_x86_64.zip" -o godot.zip
         unzip -q godot.zip
         find . -name "Godot_v${DOWNLOAD_VERSION}-stable_mono_linux.x86_64" -exec cp {} /usr/local/bin/godot \;
         find . -name "GodotSharp" -type d -exec cp -r {} /usr/local/bin/ \;
@@ -342,7 +342,7 @@ jobs:
 
         # Download and selectively extract only Android .NET export templates
         mkdir -p ~/.local/share/godot/export_templates/${DOWNLOAD_VERSION}.stable.mono
-        curl -sSL "https://github.com/godotengine/godot/releases/download/${DOWNLOAD_VERSION}-stable/Godot_v${DOWNLOAD_VERSION}-stable_mono_export_templates.tpz" -o templates.tpz
+        curl -fsSL "https://github.com/godotengine/godot/releases/download/${DOWNLOAD_VERSION}-stable/Godot_v${DOWNLOAD_VERSION}-stable_mono_export_templates.tpz" -o templates.tpz
         unzip -q -j templates.tpz "templates/android_*" "templates/version.txt" -d ~/.local/share/godot/export_templates/${DOWNLOAD_VERSION}.stable.mono/
         rm -f templates.tpz
 
@@ -483,15 +483,17 @@ jobs:
       run: |
         CV="${{ needs.detect-latest.outputs.godot_version }}"
         DOWNLOAD_VERSION="${CV%.0}"
+        ARCH="$(uname -m)"
         if [[ "$CV" =~ (beta|rc|dev) ]]; then
-          URL_APP="https://github.com/godotengine/godot-builds/releases/download/${CV}/Godot_v${CV}_macos.universal.zip"
-          URL_TPZ="https://github.com/godotengine/godot-builds/releases/download/${CV}/Godot_v${CV}_export_templates.tpz"
+          BASE_URL="https://github.com/godotengine/godot-builds/releases/download/${CV}/Godot_v${CV}"
         else
-          URL_APP="https://github.com/godotengine/godot/releases/download/${DOWNLOAD_VERSION}-stable/Godot_v${DOWNLOAD_VERSION}-stable_macos.universal.zip"
-          URL_TPZ="https://github.com/godotengine/godot/releases/download/${DOWNLOAD_VERSION}-stable/Godot_v${DOWNLOAD_VERSION}-stable_export_templates.tpz"
+          BASE_URL="https://github.com/godotengine/godot/releases/download/${DOWNLOAD_VERSION}-stable/Godot_v${DOWNLOAD_VERSION}-stable"
         fi
-        # Install Godot macOS App
-        curl -sSL "$URL_APP" -o godot.zip
+        URL_TPZ="${BASE_URL}_export_templates.tpz"
+        # Install Godot macOS App (4.8+ uses arch-specific zips; older versions use universal)
+        if ! curl -fsSL "${BASE_URL}_macos.${ARCH}.zip" -o godot.zip; then
+          curl -fsSL "${BASE_URL}_macos.universal.zip" -o godot.zip
+        fi
         unzip -q godot.zip
         rm -rf /Applications/Godot.app
         mv Godot.app /Applications/Godot.app
@@ -499,7 +501,7 @@ jobs:
 
         # Extract only iOS templates (saves 1GB disk/cache overhead)
         mkdir -p ~/Library/Application\ Support/Godot/export_templates/${DOWNLOAD_VERSION}.stable
-        curl -sSL "$URL_TPZ" -o templates.tpz
+        curl -fsSL "$URL_TPZ" -o templates.tpz
         unzip -q -j templates.tpz "templates/ios.zip" "templates/version.txt" -d ~/Library/Application\ Support/Godot/export_templates/${DOWNLOAD_VERSION}.stable/
         rm -f templates.tpz
 
@@ -659,15 +661,17 @@ jobs:
       run: |
         CV="${{ needs.detect-latest.outputs.godot_version }}"
         DOWNLOAD_VERSION="${CV%.0}"
+        ARCH="$(uname -m)"
         if [[ "$CV" =~ (beta|rc|dev) ]]; then
-          URL_APP="https://github.com/godotengine/godot-builds/releases/download/${CV}/Godot_v${CV}_mono_macos.universal.zip"
-          URL_TPZ="https://github.com/godotengine/godot-builds/releases/download/${CV}/Godot_v${CV}_mono_export_templates.tpz"
+          BASE_URL="https://github.com/godotengine/godot-builds/releases/download/${CV}/Godot_v${CV}_mono"
         else
-          URL_APP="https://github.com/godotengine/godot/releases/download/${DOWNLOAD_VERSION}-stable/Godot_v${DOWNLOAD_VERSION}-stable_mono_macos.universal.zip"
-          URL_TPZ="https://github.com/godotengine/godot/releases/download/${DOWNLOAD_VERSION}-stable/Godot_v${DOWNLOAD_VERSION}-stable_mono_export_templates.tpz"
+          BASE_URL="https://github.com/godotengine/godot/releases/download/${DOWNLOAD_VERSION}-stable/Godot_v${DOWNLOAD_VERSION}-stable_mono"
         fi
-        # Install Godot .NET macOS App
-        curl -sSL "$URL_APP" -o godot.zip
+        URL_TPZ="${BASE_URL}_export_templates.tpz"
+        # Install Godot .NET macOS App (4.8+ uses arch-specific zips; older versions use universal)
+        if ! curl -fsSL "${BASE_URL}_macos.${ARCH}.zip" -o godot.zip; then
+          curl -fsSL "${BASE_URL}_macos.universal.zip" -o godot.zip
+        fi
         unzip -q godot.zip
         rm -rf /Applications/Godot.app
         mv Godot_mono.app /Applications/Godot.app
@@ -675,7 +679,7 @@ jobs:
 
         # Extract only iOS .NET templates
         mkdir -p ~/Library/Application\ Support/Godot/export_templates/${DOWNLOAD_VERSION}.stable.mono
-        curl -sSL "$URL_TPZ" -o templates.tpz
+        curl -fsSL "$URL_TPZ" -o templates.tpz
         unzip -q -j templates.tpz "templates/ios.zip" "templates/version.txt" -d ~/Library/Application\ Support/Godot/export_templates/${DOWNLOAD_VERSION}.stable.mono/
         rm -f templates.tpz
 
