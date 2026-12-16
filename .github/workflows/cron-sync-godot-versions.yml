@@ -117,7 +117,7 @@ jobs:
         path: |
           platforms/ios/build
           platforms/ios/bin/static_libraries
-        key: ios-build-${{ needs.detect-latest.outputs.godot_version }}-${{ hashFiles('platforms/ios/SConstruct', 'platforms/ios/src/**') }}
+        key: ios-build-${{ needs.detect-latest.outputs.godot_version }}-${{ hashFiles('platforms/ios/SConstruct', 'platforms/ios/src/**', 'platforms/ios/scripts/**') }}
         restore-keys: |
           ios-build-${{ needs.detect-latest.outputs.godot_version }}-
           ios-build-
@@ -126,7 +126,7 @@ jobs:
       uses: actions/cache@v6
       with:
         path: platforms/ios/.build
-        key: spm-${{ hashFiles('platforms/ios/Package.swift', 'platforms/ios/Package.resolved') }}
+        key: spm-${{ hashFiles('platforms/ios/Package.swift', 'platforms/ios/Package.resolved', 'platforms/ios/src/**/config/*.gd') }}
         restore-keys: |
           spm-
 

@@ -96,7 +96,7 @@ jobs:
     runs-on: "ubuntu-latest"
     strategy:
       matrix:
-        GODOT_VERSIONS: ["4.5.0", "4.5.1", "4.5.2", "4.6.0", "4.6.1", "4.6.2", "4.6.3", "4.7.0", "4.7.1", "4.7.2"]
+        GODOT_VERSIONS: ["4.5.0", "4.5.1", "4.5.2", "4.6.0", "4.6.1", "4.6.2", "4.6.3", "4.7.0", "4.7.1", "4.7.2", "4.8.0"]
     steps:
     - uses: actions/checkout@v7
 
@@ -141,7 +141,7 @@ jobs:
     runs-on: "macos-latest"
     strategy:
       matrix:
-        GODOT_VERSIONS: ["4.5.0", "4.5.1", "4.5.2", "4.6.0", "4.6.1", "4.6.2", "4.6.3", "4.7.0", "4.7.1", "4.7.2"]
+        GODOT_VERSIONS: ["4.5.0", "4.5.1", "4.5.2", "4.6.0", "4.6.1", "4.6.2", "4.6.3", "4.7.0", "4.7.1", "4.7.2", "4.8.0"]
     steps:
     - uses: actions/checkout@v7
 
@@ -165,7 +165,7 @@ jobs:
         path: |
           platforms/ios/build
           platforms/ios/bin/static_libraries
-        key: ios-build-${{ env.CURRENT_GODOT_VERSION }}-${{ hashFiles('platforms/ios/SConstruct', 'platforms/ios/src/**') }}
+        key: ios-build-${{ env.CURRENT_GODOT_VERSION }}-${{ hashFiles('platforms/ios/SConstruct', 'platforms/ios/src/**', 'platforms/ios/scripts/**') }}
         restore-keys: |
           ios-build-${{ env.CURRENT_GODOT_VERSION }}-
           ios-build-
@@ -174,7 +174,7 @@ jobs:
       uses: actions/cache@v6
       with:
         path: platforms/ios/.build
-        key: spm-${{ hashFiles('platforms/ios/Package.swift', 'platforms/ios/Package.resolved') }}
+        key: spm-${{ hashFiles('platforms/ios/Package.swift', 'platforms/ios/Package.resolved', 'platforms/ios/src/**/config/*.gd') }}
         restore-keys: |
           spm-
 
