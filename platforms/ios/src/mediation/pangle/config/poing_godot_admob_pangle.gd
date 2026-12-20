@@ -54,7 +54,7 @@ func get_spm_packages() -> Array[Dictionary]:
 	return [
 		{
 			"url": "https://github.com/googleads/googleads-mobile-ios-mediation-pangle.git",
-			"version": "8.5.00500",
+			"version": "8.5.00600",
 			"products": ["PangleAdapterTarget"]
 		}
 	]
