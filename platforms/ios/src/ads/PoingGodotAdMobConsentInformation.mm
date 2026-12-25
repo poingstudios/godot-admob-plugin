@@ -74,6 +74,10 @@ int PoingGodotAdMobConsentInformation::get_privacy_options_requirement_status() 
     }
 }
 
+bool PoingGodotAdMobConsentInformation::can_request_ads() {
+    return [UMPConsentInformation.sharedInstance canRequestAds];
+}
+
 void PoingGodotAdMobConsentInformation::update(Dictionary consentRequestParametersDictionary) {
     UMPRequestParameters* parameters = [GodotDictionaryToObject convertDictionaryToUMPRequestParameters:consentRequestParametersDictionary];
     [UMPConsentInformation.sharedInstance
@@ -98,6 +102,7 @@ void PoingGodotAdMobConsentInformation::_bind_methods() {
     ClassDB::bind_method(D_METHOD("get_consent_status"), &PoingGodotAdMobConsentInformation::get_consent_status);
     ClassDB::bind_method(D_METHOD("get_is_consent_form_available"), &PoingGodotAdMobConsentInformation::get_is_consent_form_available);
     ClassDB::bind_method(D_METHOD("get_privacy_options_requirement_status"), &PoingGodotAdMobConsentInformation::get_privacy_options_requirement_status);
+    ClassDB::bind_method(D_METHOD("can_request_ads"), &PoingGodotAdMobConsentInformation::can_request_ads);
     ClassDB::bind_method(D_METHOD("update"), &PoingGodotAdMobConsentInformation::update);
     ClassDB::bind_method(D_METHOD("reset"), &PoingGodotAdMobConsentInformation::reset);
 };

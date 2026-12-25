@@ -59,6 +59,22 @@
 
 ---
 
+### `can_request_ads` / `CanRequestAds`
+
+ユーザーの同意ステータスに基づいて、アプリが広告をリクエストできるかどうかを返します。
+
+=== "GDScript"
+    ```gdscript
+    func can_request_ads() -> bool
+    ```
+
+=== "C#"
+    ```csharp
+    public bool CanRequestAds()
+    ```
+
+---
+
 ### `update` / `Update`
 
 指定されたパラメータで同意情報の更新をリクエストします。

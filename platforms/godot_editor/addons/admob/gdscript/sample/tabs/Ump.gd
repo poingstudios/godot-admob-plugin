@@ -106,6 +106,7 @@ func _on_get_consent_status_pressed() -> void:
 			]
 		)
 	)
+	_log("Can Request Ads: " + str(UserMessagingPlatform.consent_information.can_request_ads()))
 
 
 func _on_show_privacy_options_form_pressed() -> void:

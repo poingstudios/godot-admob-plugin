@@ -52,6 +52,12 @@ func get_privacy_options_requirement_status() -> PrivacyOptionsRequirementStatus
 	return PrivacyOptionsRequirementStatus.UNKNOWN
 
 
+func can_request_ads() -> bool:
+	if _plugin:
+		return _plugin.can_request_ads()
+	return false
+
+
 var _on_consent_info_updated_success_callback
 var _on_consent_info_updated_failure_callback
 

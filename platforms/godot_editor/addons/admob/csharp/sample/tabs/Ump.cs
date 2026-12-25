@@ -43,6 +43,7 @@ public partial class Ump : BaseTab
 		var info = UserMessagingPlatform.ConsentInformation;
 		Log($"Current Consent Status: {info.GetConsentStatus()}");
 		Log($"Privacy Options Requirement Status: {info.GetPrivacyOptionsRequirementStatus()}");
+		Log($"Can Request Ads: {info.CanRequestAds()}");
 	}
 
 	private void OnShowPrivacyOptionsFormPressed()

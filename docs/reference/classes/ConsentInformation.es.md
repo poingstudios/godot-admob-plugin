@@ -59,6 +59,22 @@ Devuelve si el usuario debe recibir opciones de privacidad.
 
 ---
 
+### `can_request_ads` / `CanRequestAds`
+
+Devuelve si la aplicación puede solicitar anuncios según el estado de consentimiento del usuario.
+
+=== "GDScript"
+    ```gdscript
+    func can_request_ads() -> bool
+    ```
+
+=== "C#"
+    ```csharp
+    public bool CanRequestAds()
+    ```
+
+---
+
 ### `update` / `Update`
 
 Solicita una actualización de la información de consentimiento con los parámetros proporcionados.

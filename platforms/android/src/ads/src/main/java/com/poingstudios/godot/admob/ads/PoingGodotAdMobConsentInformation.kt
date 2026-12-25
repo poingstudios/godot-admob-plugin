@@ -68,6 +68,11 @@ class PoingGodotAdMobConsentInformation(godot: Godot?) : org.godotengine.godot.p
     }
 
     @UsedByGodot
+    fun can_request_ads() : Boolean{
+        return UserMessagingPlatform.getConsentInformation(aActivity).canRequestAds()
+    }
+
+    @UsedByGodot
     fun update(consentRequestParametersDictionary: Dictionary){
         val consentRequestParameters = consentRequestParametersDictionary.convertToConsentRequestParameters(aActivity)
 
