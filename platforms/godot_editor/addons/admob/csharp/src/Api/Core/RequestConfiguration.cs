@@ -20,6 +20,7 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 
+using System;
 using System.Collections.Generic;
 using Godot.Collections;
 
@@ -29,6 +30,14 @@ namespace PoingStudios.AdMob.Api.Core
     {
         public const string DeviceIdEmulator = "B3EEABB8EE11C2BE770B684D95219ECB";
 
+        public enum AgeRestrictedTreatment
+        {
+            Unspecified = 0,
+            Child = 1,
+            Teen = 2
+        }
+
+        [Obsolete("Use AgeRestrictedTreatment instead.")]
         public enum TagForChildDirectedTreatment
         {
             Unspecified = -1,
@@ -36,6 +45,7 @@ namespace PoingStudios.AdMob.Api.Core
             True = 1
         }
 
+        [Obsolete("Use AgeRestrictedTreatment instead.")]
         public enum TagForUnderAgeOfConsent
         {
             Unspecified = -1,
@@ -50,8 +60,14 @@ namespace PoingStudios.AdMob.Api.Core
         public const string MaxAdContentRatingMA = "MA";
 
         public string MaxAdContentRating { get; set; } = MaxAdContentRatingUnspecified;
+        public AgeRestrictedTreatment AgeTreatment { get; set; } = AgeRestrictedTreatment.Unspecified;
+
+        [Obsolete("Use AgeTreatment instead.")]
         public TagForChildDirectedTreatment ChildDirectedTreatment { get; set; } = TagForChildDirectedTreatment.Unspecified;
+
+        [Obsolete("Use AgeTreatment instead.")]
         public TagForUnderAgeOfConsent UnderAgeOfConsent { get; set; } = TagForUnderAgeOfConsent.Unspecified;
+
         public List<string> TestDeviceIds { get; set; } = new List<string>();
 
         public Dictionary ConvertToDictionary()
@@ -59,8 +75,11 @@ namespace PoingStudios.AdMob.Api.Core
             return new Dictionary
             {
                 { "max_ad_content_rating", MaxAdContentRating },
+                { "age_restricted_treatment", (int)AgeTreatment },
+#pragma warning disable CS0618
                 { "tag_for_child_directed_treatment", (int)ChildDirectedTreatment },
                 { "tag_for_under_age_of_consent", (int)UnderAgeOfConsent }
+#pragma warning restore CS0618
             };
         }
     }

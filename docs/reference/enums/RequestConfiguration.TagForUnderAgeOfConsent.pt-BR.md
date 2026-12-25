@@ -1,5 +1,8 @@
 # RequestConfiguration.TagForUnderAgeOfConsent
 
+!!! warning "Obsoleto"
+    Use [`RequestConfiguration.AgeRestrictedTreatment`](RequestConfiguration.AgeRestrictedTreatment.md) no lugar.
+
 Indica se as solicitações de anúncio devem ser tratadas como direcionadas a usuários menores de idade para conformidade com o GDPR. Definido dentro da classe [`RequestConfiguration`](../classes/RequestConfiguration.md).
 
 ## Valores

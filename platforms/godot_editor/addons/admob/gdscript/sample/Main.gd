@@ -117,10 +117,7 @@ func _initialize_mobile_ads() -> void:
 	on_init_listener.on_initialization_complete = _on_initialization_complete
 
 	var request_config := RequestConfiguration.new()
-	request_config.tag_for_child_directed_treatment = (
-		RequestConfiguration.TagForChildDirectedTreatment.TRUE
-	)
-	request_config.tag_for_under_age_of_consent = RequestConfiguration.TagForUnderAgeOfConsent.TRUE
+	request_config.age_restricted_treatment = RequestConfiguration.AgeRestrictedTreatment.CHILD
 	request_config.max_ad_content_rating = RequestConfiguration.MAX_AD_CONTENT_RATING_G
 	request_config.test_device_ids = []  # Production ready
 

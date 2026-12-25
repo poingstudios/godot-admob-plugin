@@ -54,7 +54,24 @@ A classificação máxima de conteúdo do anúncio permitida para anúncios veic
     public string MaxAdContentRating { get; set; }
     ```
 
+### `age_restricted_treatment` / `AgeTreatment`
+
+Configura o tratamento de restrição de idade (Tag for Age Treatment / TFAT) aplicado às solicitações de anúncios. Substitui as propriedades obsoletas `tag_for_child_directed_treatment` e `tag_for_under_age_of_consent`.
+
+=== "GDScript"
+    ```gdscript
+    var age_restricted_treatment: int # Matches values from AgeRestrictedTreatment enum
+    ```
+
+=== "C#"
+    ```csharp
+    public AgeRestrictedTreatment AgeTreatment { get; set; }
+    ```
+
 ### `tag_for_child_directed_treatment` / `ChildDirectedTreatment`
+
+!!! warning "Obsoleto"
+    Use `age_restricted_treatment` / `AgeTreatment` no lugar.
 
 Configura a configuração de tratamento direcionado a crianças para conformidade com a COPPA.
 
@@ -69,6 +86,9 @@ Configura a configuração de tratamento direcionado a crianças para conformida
     ```
 
 ### `tag_for_under_age_of_consent` / `UnderAgeOfConsent`
+
+!!! warning "Obsoleto"
+    Use `age_restricted_treatment` / `AgeTreatment` no lugar.
 
 Configura a configuração de menoridade para conformidade com o GDPR.
 

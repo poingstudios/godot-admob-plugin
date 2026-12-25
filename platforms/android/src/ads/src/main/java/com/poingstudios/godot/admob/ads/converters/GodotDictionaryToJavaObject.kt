@@ -28,6 +28,7 @@ import com.google.android.libraries.ads.mobile.sdk.common.AdRequest
 import com.google.android.libraries.ads.mobile.sdk.banner.AdSize
 import com.google.android.libraries.ads.mobile.sdk.banner.BannerAdRequest
 import com.google.android.libraries.ads.mobile.sdk.common.AdChoicesPlacement
+import com.google.android.libraries.ads.mobile.sdk.common.AgeRestrictedTreatment
 import com.google.android.libraries.ads.mobile.sdk.common.RequestConfiguration
 import com.google.android.libraries.ads.mobile.sdk.common.VideoOptions
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
@@ -295,24 +296,12 @@ fun Dictionary.convertToNativeAdRequest(keywords: Array<String>, adUnitId: Strin
     return adRequestBuilder.build()
 }
 
-//TODO: Remove when iOS gets GAM Next-Gen
 @Suppress("DEPRECATION")
 fun Dictionary.convertToRequestConfiguration(testDeviceIds: Array<String>): RequestConfiguration {
     val maxAdContentRating = this["max_ad_content_rating"] as? String ?: ""
+    val ageRestrictedTreatment = getInt("age_restricted_treatment", 0)
     val tagForChildDirectedTreatment = getInt("tag_for_child_directed_treatment", -1)
     val tagForUnderAgeOfConsent = getInt("tag_for_under_age_of_consent", -1)
-
-    val coppaEnum = when (tagForChildDirectedTreatment) {
-        1 -> RequestConfiguration.TagForChildDirectedTreatment.TAG_FOR_CHILD_DIRECTED_TREATMENT_TRUE
-        0 -> RequestConfiguration.TagForChildDirectedTreatment.TAG_FOR_CHILD_DIRECTED_TREATMENT_FALSE
-        else -> RequestConfiguration.TagForChildDirectedTreatment.TAG_FOR_CHILD_DIRECTED_TREATMENT_UNSPECIFIED
-    }
-
-    val gdprEnum = when (tagForUnderAgeOfConsent) {
-        1 -> RequestConfiguration.TagForUnderAgeOfConsent.TAG_FOR_UNDER_AGE_OF_CONSENT_TRUE
-        0 -> RequestConfiguration.TagForUnderAgeOfConsent.TAG_FOR_UNDER_AGE_OF_CONSENT_FALSE
-        else -> RequestConfiguration.TagForUnderAgeOfConsent.TAG_FOR_UNDER_AGE_OF_CONSENT_UNSPECIFIED
-    }
 
     val maxAdContentRatingEnum = when (maxAdContentRating.uppercase()) {
         "G" -> RequestConfiguration.MaxAdContentRating.MAX_AD_CONTENT_RATING_G
@@ -322,12 +311,35 @@ fun Dictionary.convertToRequestConfiguration(testDeviceIds: Array<String>): Requ
         else -> RequestConfiguration.MaxAdContentRating.MAX_AD_CONTENT_RATING_UNSPECIFIED
     }
 
-    return RequestConfiguration.Builder()
-            .setMaxAdContentRating(maxAdContentRatingEnum)
-            .setTagForChildDirectedTreatment(coppaEnum)
+    val builder = RequestConfiguration.Builder()
+        .setMaxAdContentRating(maxAdContentRatingEnum)
+        .setTestDeviceIds(testDeviceIds.toList())
+
+    if (ageRestrictedTreatment > 0) {
+        val ageRestrictedTreatmentEnum = when (ageRestrictedTreatment) {
+            1 -> AgeRestrictedTreatment.CHILD
+            2 -> AgeRestrictedTreatment.TEEN
+            else -> AgeRestrictedTreatment.UNSPECIFIED
+        }
+        builder.setAgeRestrictedTreatment(ageRestrictedTreatmentEnum)
+    } else if (tagForChildDirectedTreatment >= 0 || tagForUnderAgeOfConsent >= 0) {
+        val coppaEnum = when (tagForChildDirectedTreatment) {
+            1 -> RequestConfiguration.TagForChildDirectedTreatment.TAG_FOR_CHILD_DIRECTED_TREATMENT_TRUE
+            0 -> RequestConfiguration.TagForChildDirectedTreatment.TAG_FOR_CHILD_DIRECTED_TREATMENT_FALSE
+            else -> RequestConfiguration.TagForChildDirectedTreatment.TAG_FOR_CHILD_DIRECTED_TREATMENT_UNSPECIFIED
+        }
+        val gdprEnum = when (tagForUnderAgeOfConsent) {
+            1 -> RequestConfiguration.TagForUnderAgeOfConsent.TAG_FOR_UNDER_AGE_OF_CONSENT_TRUE
+            0 -> RequestConfiguration.TagForUnderAgeOfConsent.TAG_FOR_UNDER_AGE_OF_CONSENT_FALSE
+            else -> RequestConfiguration.TagForUnderAgeOfConsent.TAG_FOR_UNDER_AGE_OF_CONSENT_UNSPECIFIED
+        }
+        builder.setTagForChildDirectedTreatment(coppaEnum)
             .setTagForUnderAgeOfConsent(gdprEnum)
-            .setTestDeviceIds(testDeviceIds.toList())
-            .build()
+    } else {
+        builder.setAgeRestrictedTreatment(AgeRestrictedTreatment.UNSPECIFIED)
+    }
+
+    return builder.build()
 }
 
 fun Dictionary.convertToServerSideVerificationOptions(): ServerSideVerificationOptions {

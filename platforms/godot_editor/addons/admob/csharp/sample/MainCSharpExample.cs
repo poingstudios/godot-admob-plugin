@@ -141,8 +141,7 @@ public partial class MainCSharpExample : Control, ISampleLogger
 
 		var requestConfig = new RequestConfiguration
 		{
-			ChildDirectedTreatment = RequestConfiguration.TagForChildDirectedTreatment.True,
-			UnderAgeOfConsent = RequestConfiguration.TagForUnderAgeOfConsent.True,
+			AgeTreatment = RequestConfiguration.AgeRestrictedTreatment.Child,
 			MaxAdContentRating = RequestConfiguration.MaxAdContentRatingG,
 		};
 

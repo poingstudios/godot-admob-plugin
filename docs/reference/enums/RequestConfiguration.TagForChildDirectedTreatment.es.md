@@ -1,5 +1,8 @@
 # RequestConfiguration.TagForChildDirectedTreatment
 
+!!! warning "Obsoleto"
+    Use [`RequestConfiguration.AgeRestrictedTreatment`](RequestConfiguration.AgeRestrictedTreatment.md) en su lugar.
+
 Indica si las solicitudes de anuncios deben tratarse como dirigidas a niños para el cumplimiento de COPPA. Definido dentro de la clase [`RequestConfiguration`](../classes/RequestConfiguration.md).
 
 ## Valores
