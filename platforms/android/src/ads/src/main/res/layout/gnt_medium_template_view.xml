@@ -16,7 +16,7 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         android:layout_centerInParent="true"
-        android:padding="5dp"
+        android:layout_margin="8dp"
         android:id="@+id/ad_background"
         >
 
@@ -24,7 +24,7 @@
           android:id="@+id/media_view"
           android:layout_margin="@dimen/gnt_no_size"
           android:layout_width="match_parent"
-          android:layout_height="190dp"
+          android:layout_height="160dp"
           android:layout_marginTop="@dimen/gnt_no_margin"
           app:layout_constraintEnd_toEndOf="parent"
           app:layout_constraintStart_toStartOf="parent"
@@ -195,6 +195,8 @@
           android:paddingBottom="@dimen/gnt_default_margin"
           android:paddingLeft="@dimen/gnt_default_margin"
           android:id="@+id/body"
+          android:maxLines="3"
+          android:ellipsize="end"
           app:layout_constraintBottom_toTopOf="@+id/cta"
           app:layout_constraintEnd_toEndOf="parent"
           app:layout_constraintStart_toStartOf="parent"
