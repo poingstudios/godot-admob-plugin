@@ -80,6 +80,13 @@ namespace PoingStudios.AdMob.Ump.Api
             return PrivacyOptionsRequirementStatus.Unknown;
         }
 
+        public bool CanRequestAds()
+        {
+            if (_plugin != null)
+                return (bool)_plugin.Call("can_request_ads");
+            return false;
+        }
+
         public void Update(
             ConsentRequestParameters consentRequest,
             Action onSuccess = null,

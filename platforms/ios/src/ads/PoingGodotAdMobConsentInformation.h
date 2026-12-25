@@ -37,6 +37,7 @@ public:
     int get_consent_status();
     bool get_is_consent_form_available();
     int get_privacy_options_requirement_status();
+    bool can_request_ads();
     void update(Dictionary consentRequestParametersDictionary);
     void reset();
 

@@ -59,6 +59,22 @@ Returns whether the user is required to be presented with privacy options.
 
 ---
 
+### `can_request_ads` / `CanRequestAds`
+
+Returns whether the app can request ads based on the user's consent status.
+
+=== "GDScript"
+    ```gdscript
+    func can_request_ads() -> bool
+    ```
+
+=== "C#"
+    ```csharp
+    public bool CanRequestAds()
+    ```
+
+---
+
 ### `update` / `Update`
 
 Requests a consent information update with the given parameters.
