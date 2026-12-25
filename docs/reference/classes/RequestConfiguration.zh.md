@@ -54,7 +54,24 @@
     public string MaxAdContentRating { get; set; }
     ```
 
+### `age_restricted_treatment` / `AgeTreatment`
+
+配置应用于广告请求的年龄限制处理（Tag for Age Treatment / TFAT）。替代已弃用的 `tag_for_child_directed_treatment` 和 `tag_for_under_age_of_consent` 属性。
+
+=== "GDScript"
+    ```gdscript
+    var age_restricted_treatment: int # Matches values from AgeRestrictedTreatment enum
+    ```
+
+=== "C#"
+    ```csharp
+    public AgeRestrictedTreatment AgeTreatment { get; set; }
+    ```
+
 ### `tag_for_child_directed_treatment` / `ChildDirectedTreatment`
+
+!!! warning "已弃用"
+    请改用 `age_restricted_treatment` / `AgeTreatment`。
 
 配置针对儿童导向处理设置以符合 COPPA 规定。
 
@@ -69,6 +86,9 @@
     ```
 
 ### `tag_for_under_age_of_consent` / `UnderAgeOfConsent`
+
+!!! warning "已弃用"
+    请改用 `age_restricted_treatment` / `AgeTreatment`。
 
 配置未达到同意年龄设置以符合 GDPR 规定。
 

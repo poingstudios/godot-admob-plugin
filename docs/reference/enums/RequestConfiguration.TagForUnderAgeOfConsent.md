@@ -1,5 +1,8 @@
 # RequestConfiguration.TagForUnderAgeOfConsent
 
+!!! warning "Deprecated"
+    Use [`RequestConfiguration.AgeRestrictedTreatment`](RequestConfiguration.AgeRestrictedTreatment.md) instead.
+
 Indicates whether ad requests should be treated as targeting users under the age of consent for GDPR compliance. Defined inside the [`RequestConfiguration`](../classes/RequestConfiguration.md) class.
 
 ## Values

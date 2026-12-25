@@ -54,7 +54,24 @@
     public string MaxAdContentRating { get; set; }
     ```
 
+### `age_restricted_treatment` / `AgeTreatment`
+
+広告リクエストに適用される年齢制限処理（Tag for Age Treatment / TFAT）を構成します。非推奨の `tag_for_child_directed_treatment` および `tag_for_under_age_of_consent` プロパティを置き換えます。
+
+=== "GDScript"
+    ```gdscript
+    var age_restricted_treatment: int # Matches values from AgeRestrictedTreatment enum
+    ```
+
+=== "C#"
+    ```csharp
+    public AgeRestrictedTreatment AgeTreatment { get; set; }
+    ```
+
 ### `tag_for_child_directed_treatment` / `ChildDirectedTreatment`
+
+!!! warning "非推奨"
+    代わりに `age_restricted_treatment` / `AgeTreatment` を使用してください。
 
 COPPA 準拠のための child-directed 処理設定を構成します。
 
@@ -69,6 +86,9 @@ COPPA 準拠のための child-directed 処理設定を構成します。
     ```
 
 ### `tag_for_under_age_of_consent` / `UnderAgeOfConsent`
+
+!!! warning "非推奨"
+    代わりに `age_restricted_treatment` / `AgeTreatment` を使用してください。
 
 GDPR 準拠のための同意年齢未満設定を構成します。
 

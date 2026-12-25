@@ -49,19 +49,35 @@ void PoingGodotAdMob::initialize() {
 }
 void PoingGodotAdMob::set_request_configuration(Dictionary requestConfigurationDictionary, PackedStringArray testDeviceIds) {
     String maxAdContentRating = requestConfigurationDictionary["max_ad_content_rating"];
-    int tagForChildDirectedTreatment = requestConfigurationDictionary["tag_for_child_directed_treatment"];
-    int tagForUnderAgeOfConsent = requestConfigurationDictionary["tag_for_under_age_of_consent"];
+    int ageRestrictedTreatment = requestConfigurationDictionary.has("age_restricted_treatment") ? (int)requestConfigurationDictionary["age_restricted_treatment"] : 0;
+    int tagForChildDirectedTreatment = requestConfigurationDictionary.has("tag_for_child_directed_treatment") ? (int)requestConfigurationDictionary["tag_for_child_directed_treatment"] : -1;
+    int tagForUnderAgeOfConsent = requestConfigurationDictionary.has("tag_for_under_age_of_consent") ? (int)requestConfigurationDictionary["tag_for_under_age_of_consent"] : -1;
     
     GADRequestConfiguration *requestConfiguration = [GADMobileAds sharedInstance].requestConfiguration;
 
     if (!maxAdContentRating.is_empty())
         requestConfiguration.maxAdContentRating = [NSString stringWithUTF8String:maxAdContentRating.utf8().get_data()];
 
-    if (tagForChildDirectedTreatment >= 0)
-        requestConfiguration.tagForChildDirectedTreatment = [NSNumber numberWithInt:tagForChildDirectedTreatment];
-    
-    if (tagForUnderAgeOfConsent >= 0)
-        requestConfiguration.tagForUnderAgeOfConsent = [NSNumber numberWithInt:tagForUnderAgeOfConsent];
+    if (ageRestrictedTreatment > 0) {
+        GADAgeRestrictedTreatment treatment = GADAgeRestrictedTreatmentUnspecified;
+        if (ageRestrictedTreatment == 1) {
+            treatment = GADAgeRestrictedTreatmentChild;
+        } else if (ageRestrictedTreatment == 2) {
+            treatment = GADAgeRestrictedTreatmentTeen;
+        }
+        requestConfiguration.ageRestrictedTreatment = treatment;
+    } else if (tagForChildDirectedTreatment >= 0 || tagForUnderAgeOfConsent >= 0) {
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+        if (tagForChildDirectedTreatment >= 0)
+            requestConfiguration.tagForChildDirectedTreatment = [NSNumber numberWithInt:tagForChildDirectedTreatment];
+        
+        if (tagForUnderAgeOfConsent >= 0)
+            requestConfiguration.tagForUnderAgeOfConsent = [NSNumber numberWithInt:tagForUnderAgeOfConsent];
+#pragma clang diagnostic pop
+    } else {
+        requestConfiguration.ageRestrictedTreatment = GADAgeRestrictedTreatmentUnspecified;
+    }
         
     NSMutableArray<NSString *> *testDeviceIdsArray = [NSMutableArray arrayWithCapacity:testDeviceIds.size() + 1];
     for (String deviceId : testDeviceIds) {
@@ -69,8 +85,8 @@ void PoingGodotAdMob::set_request_configuration(Dictionary requestConfigurationD
     }
     
     requestConfiguration.testDeviceIdentifiers = testDeviceIdsArray;
-    NSLog(@"AdMob requestConfiguration: maxAdContentRating=%@, tagForChildDirectedTreatment=%@, tagForUnderAgeOfConsent=%@, testDeviceIds=%@", 
-        requestConfiguration.maxAdContentRating, requestConfiguration.tagForChildDirectedTreatment, requestConfiguration.tagForUnderAgeOfConsent, requestConfiguration.testDeviceIdentifiers
+    NSLog(@"AdMob requestConfiguration: maxAdContentRating=%@, ageRestrictedTreatment=%ld, testDeviceIds=%@",
+        requestConfiguration.maxAdContentRating, (long)requestConfiguration.ageRestrictedTreatment, requestConfiguration.testDeviceIdentifiers
     );
 }
 

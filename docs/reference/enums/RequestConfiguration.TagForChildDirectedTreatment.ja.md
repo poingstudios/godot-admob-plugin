@@ -1,5 +1,8 @@
 # RequestConfiguration.TagForChildDirectedTreatment
 
+!!! warning "非推奨"
+    代わりに [`RequestConfiguration.AgeRestrictedTreatment`](RequestConfiguration.AgeRestrictedTreatment.md) を使用してください。
+
 広告リクエストを COPPA 準拠のために子ども向けとして扱うかどうかを示します。[`RequestConfiguration`](../classes/RequestConfiguration.md) クラス内で定義されています。
 
 ## 値

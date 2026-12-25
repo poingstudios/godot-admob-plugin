@@ -54,7 +54,24 @@ The maximum ad content rating allowed for ads served to the app.
     public string MaxAdContentRating { get; set; }
     ```
 
+### `age_restricted_treatment` / `AgeTreatment`
+
+Configures the age-restricted treatment (Tag for Age Treatment / TFAT) applied to ad requests. Replaces the deprecated `tag_for_child_directed_treatment` and `tag_for_under_age_of_consent` properties.
+
+=== "GDScript"
+    ```gdscript
+    var age_restricted_treatment: int # Matches values from AgeRestrictedTreatment enum
+    ```
+
+=== "C#"
+    ```csharp
+    public AgeRestrictedTreatment AgeTreatment { get; set; }
+    ```
+
 ### `tag_for_child_directed_treatment` / `ChildDirectedTreatment`
+
+!!! warning "Deprecated"
+    Use `age_restricted_treatment` / `AgeTreatment` instead.
 
 Configures the child-directed treatment setting for COPPA compliance.
 
@@ -69,6 +86,9 @@ Configures the child-directed treatment setting for COPPA compliance.
     ```
 
 ### `tag_for_under_age_of_consent` / `UnderAgeOfConsent`
+
+!!! warning "Deprecated"
+    Use `age_restricted_treatment` / `AgeTreatment` instead.
 
 Configures the under age of consent setting for GDPR compliance.
 

@@ -534,6 +534,7 @@ nav:
         - DebugGeography: reference/enums/DebugGeography.md
         - NativeMediaAspectRatio: reference/enums/NativeMediaAspectRatio.md
         - NativeTemplateFontStyle: reference/enums/NativeTemplateFontStyle.md
+        - RequestConfiguration.AgeRestrictedTreatment: reference/enums/RequestConfiguration.AgeRestrictedTreatment.md
         - RequestConfiguration.TagForChildDirectedTreatment: reference/enums/RequestConfiguration.TagForChildDirectedTreatment.md
         - RequestConfiguration.TagForUnderAgeOfConsent: reference/enums/RequestConfiguration.TagForUnderAgeOfConsent.md
 
