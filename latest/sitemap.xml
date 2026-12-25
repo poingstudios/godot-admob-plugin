@@ -1071,6 +1071,16 @@
         <xhtml:link rel="alternate" hreflang="zh" href="https://poingstudios.github.io/godot-admob-plugin/latestzh/reference/enums/NativeTemplateFontStyle/"/>
     </url>
     <url>
+        <loc>https://poingstudios.github.io/godot-admob-plugin/latest/reference/enums/RequestConfiguration.AgeRestrictedTreatment/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://poingstudios.github.io/godot-admob-plugin/latest/reference/enums/RequestConfiguration.AgeRestrictedTreatment/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://poingstudios.github.io/godot-admob-plugin/latestes/reference/enums/RequestConfiguration.AgeRestrictedTreatment/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://poingstudios.github.io/godot-admob-plugin/latestja/reference/enums/RequestConfiguration.AgeRestrictedTreatment/"/>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://poingstudios.github.io/godot-admob-plugin/latestpt-BR/reference/enums/RequestConfiguration.AgeRestrictedTreatment/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://poingstudios.github.io/godot-admob-plugin/latestzh/reference/enums/RequestConfiguration.AgeRestrictedTreatment/"/>
+    </url>
+    <url>
         <loc>https://poingstudios.github.io/godot-admob-plugin/latest/reference/enums/RequestConfiguration.TagForChildDirectedTreatment/</loc>
         <lastmod>2026-12-25</lastmod>
         <changefreq>daily</changefreq>
@@ -2259,6 +2269,16 @@
         <xhtml:link rel="alternate" hreflang="es" href="https://poingstudios.github.io/godot-admob-plugin/latestes/reference/enums/NativeTemplateFontStyle/"/>
         <xhtml:link rel="alternate" hreflang="ja" href="https://poingstudios.github.io/godot-admob-plugin/latestja/reference/enums/NativeTemplateFontStyle/"/>
         <xhtml:link rel="alternate" hreflang="zh" href="https://poingstudios.github.io/godot-admob-plugin/latestzh/reference/enums/NativeTemplateFontStyle/"/>
+    </url>
+    <url>
+        <loc>https://poingstudios.github.io/godot-admob-plugin/latest/pt-BR/reference/enums/RequestConfiguration.AgeRestrictedTreatment/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://poingstudios.github.io/godot-admob-plugin/latest/pt-BR/reference/enums/RequestConfiguration.AgeRestrictedTreatment/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://poingstudios.github.io/godot-admob-plugin/latestreference/enums/RequestConfiguration.AgeRestrictedTreatment/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://poingstudios.github.io/godot-admob-plugin/latestes/reference/enums/RequestConfiguration.AgeRestrictedTreatment/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://poingstudios.github.io/godot-admob-plugin/latestja/reference/enums/RequestConfiguration.AgeRestrictedTreatment/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://poingstudios.github.io/godot-admob-plugin/latestzh/reference/enums/RequestConfiguration.AgeRestrictedTreatment/"/>
     </url>
     <url>
         <loc>https://poingstudios.github.io/godot-admob-plugin/latest/pt-BR/reference/enums/RequestConfiguration.TagForChildDirectedTreatment/</loc>
@@ -3451,6 +3471,16 @@
         <xhtml:link rel="alternate" hreflang="zh" href="https://poingstudios.github.io/godot-admob-plugin/latestzh/reference/enums/NativeTemplateFontStyle/"/>
     </url>
     <url>
+        <loc>https://poingstudios.github.io/godot-admob-plugin/latest/es/reference/enums/RequestConfiguration.AgeRestrictedTreatment/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://poingstudios.github.io/godot-admob-plugin/latest/es/reference/enums/RequestConfiguration.AgeRestrictedTreatment/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://poingstudios.github.io/godot-admob-plugin/latestreference/enums/RequestConfiguration.AgeRestrictedTreatment/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://poingstudios.github.io/godot-admob-plugin/latestja/reference/enums/RequestConfiguration.AgeRestrictedTreatment/"/>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://poingstudios.github.io/godot-admob-plugin/latestpt-BR/reference/enums/RequestConfiguration.AgeRestrictedTreatment/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://poingstudios.github.io/godot-admob-plugin/latestzh/reference/enums/RequestConfiguration.AgeRestrictedTreatment/"/>
+    </url>
+    <url>
         <loc>https://poingstudios.github.io/godot-admob-plugin/latest/es/reference/enums/RequestConfiguration.TagForChildDirectedTreatment/</loc>
         <lastmod>2026-12-25</lastmod>
         <changefreq>daily</changefreq>
@@ -4641,6 +4671,16 @@
         <xhtml:link rel="alternate" hreflang="pt-BR" href="https://poingstudios.github.io/godot-admob-plugin/latestpt-BR/reference/enums/NativeTemplateFontStyle/"/>
     </url>
     <url>
+        <loc>https://poingstudios.github.io/godot-admob-plugin/latest/zh/reference/enums/RequestConfiguration.AgeRestrictedTreatment/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://poingstudios.github.io/godot-admob-plugin/latest/zh/reference/enums/RequestConfiguration.AgeRestrictedTreatment/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://poingstudios.github.io/godot-admob-plugin/latestreference/enums/RequestConfiguration.AgeRestrictedTreatment/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://poingstudios.github.io/godot-admob-plugin/latestes/reference/enums/RequestConfiguration.AgeRestrictedTreatment/"/>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://poingstudios.github.io/godot-admob-plugin/latestja/reference/enums/RequestConfiguration.AgeRestrictedTreatment/"/>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://poingstudios.github.io/godot-admob-plugin/latestpt-BR/reference/enums/RequestConfiguration.AgeRestrictedTreatment/"/>
+    </url>
+    <url>
         <loc>https://poingstudios.github.io/godot-admob-plugin/latest/zh/reference/enums/RequestConfiguration.TagForChildDirectedTreatment/</loc>
         <lastmod>2026-12-25</lastmod>
         <changefreq>daily</changefreq>
@@ -5829,6 +5869,16 @@
         <xhtml:link rel="alternate" hreflang="es" href="https://poingstudios.github.io/godot-admob-plugin/latestes/reference/enums/NativeTemplateFontStyle/"/>
         <xhtml:link rel="alternate" hreflang="pt-BR" href="https://poingstudios.github.io/godot-admob-plugin/latestpt-BR/reference/enums/NativeTemplateFontStyle/"/>
         <xhtml:link rel="alternate" hreflang="zh" href="https://poingstudios.github.io/godot-admob-plugin/latestzh/reference/enums/NativeTemplateFontStyle/"/>
+    </url>
+    <url>
+        <loc>https://poingstudios.github.io/godot-admob-plugin/latest/ja/reference/enums/RequestConfiguration.AgeRestrictedTreatment/</loc>
+        <lastmod>2026-12-25</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ja" href="https://poingstudios.github.io/godot-admob-plugin/latest/ja/reference/enums/RequestConfiguration.AgeRestrictedTreatment/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://poingstudios.github.io/godot-admob-plugin/latestreference/enums/RequestConfiguration.AgeRestrictedTreatment/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://poingstudios.github.io/godot-admob-plugin/latestes/reference/enums/RequestConfiguration.AgeRestrictedTreatment/"/>
+        <xhtml:link rel="alternate" hreflang="pt-BR" href="https://poingstudios.github.io/godot-admob-plugin/latestpt-BR/reference/enums/RequestConfiguration.AgeRestrictedTreatment/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://poingstudios.github.io/godot-admob-plugin/latestzh/reference/enums/RequestConfiguration.AgeRestrictedTreatment/"/>
     </url>
     <url>
         <loc>https://poingstudios.github.io/godot-admob-plugin/latest/ja/reference/enums/RequestConfiguration.TagForChildDirectedTreatment/</loc>

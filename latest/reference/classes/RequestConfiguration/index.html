@@ -4065,6 +4065,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#age_restricted_treatment-agetreatment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        age_restricted_treatment / AgeTreatment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#tag_for_child_directed_treatment-childdirectedtreatment" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4994,6 +5005,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../enums/RequestConfiguration.AgeRestrictedTreatment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RequestConfiguration.AgeRestrictedTreatment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../enums/RequestConfiguration.TagForChildDirectedTreatment/" class="md-nav__link">
         
   
@@ -5155,6 +5194,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#age_restricted_treatment-agetreatment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        age_restricted_treatment / AgeTreatment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#tag_for_child_directed_treatment-childdirectedtreatment" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5269,44 +5319,66 @@
 </div>
 </div>
 </div>
-<h3 id="tag_for_child_directed_treatment-childdirectedtreatment"><code>tag_for_child_directed_treatment</code> / <code>ChildDirectedTreatment</code></h3>
-<p>Configures the child-directed treatment setting for COPPA compliance.</p>
+<h3 id="age_restricted_treatment-agetreatment"><code>age_restricted_treatment</code> / <code>AgeTreatment</code></h3>
+<p>Configures the age-restricted treatment (Tag for Age Treatment / TFAT) applied to ad requests. Replaces the deprecated <code>tag_for_child_directed_treatment</code> and <code>tag_for_under_age_of_consent</code> properties.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">GDScript</label><label for="__tabbed_4_2">C#</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">var</span><span class="w"> </span><span class="n">tag_for_child_directed_treatment</span><span class="p">:</span><span class="w"> </span><span class="nb nb-Type">int</span><span class="w"> </span><span class="c1"># Matches values from TagForChildDirectedTreatment enum</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">var</span><span class="w"> </span><span class="n">age_restricted_treatment</span><span class="p">:</span><span class="w"> </span><span class="nb nb-Type">int</span><span class="w"> </span><span class="c1"># Matches values from AgeRestrictedTreatment enum</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">public</span><span class="w"> </span><span class="n">TagForChildDirectedTreatment</span><span class="w"> </span><span class="n">ChildDirectedTreatment</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">public</span><span class="w"> </span><span class="n">AgeRestrictedTreatment</span><span class="w"> </span><span class="n">AgeTreatment</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h3 id="tag_for_child_directed_treatment-childdirectedtreatment"><code>tag_for_child_directed_treatment</code> / <code>ChildDirectedTreatment</code></h3>
+<div class="admonition warning">
+<p class="admonition-title">Deprecated</p>
+<p>Use <code>age_restricted_treatment</code> / <code>AgeTreatment</code> instead.</p>
+</div>
+<p>Configures the child-directed treatment setting for COPPA compliance.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">GDScript</label><label for="__tabbed_5_2">C#</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">var</span><span class="w"> </span><span class="n">tag_for_child_directed_treatment</span><span class="p">:</span><span class="w"> </span><span class="nb nb-Type">int</span><span class="w"> </span><span class="c1"># Matches values from TagForChildDirectedTreatment enum</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">public</span><span class="w"> </span><span class="n">TagForChildDirectedTreatment</span><span class="w"> </span><span class="n">ChildDirectedTreatment</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 </code></pre></div>
 </div>
 </div>
 </div>
 <h3 id="tag_for_under_age_of_consent-underageofconsent"><code>tag_for_under_age_of_consent</code> / <code>UnderAgeOfConsent</code></h3>
+<div class="admonition warning">
+<p class="admonition-title">Deprecated</p>
+<p>Use <code>age_restricted_treatment</code> / <code>AgeTreatment</code> instead.</p>
+</div>
 <p>Configures the under age of consent setting for GDPR compliance.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">GDScript</label><label for="__tabbed_5_2">C#</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">GDScript</label><label for="__tabbed_6_2">C#</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">var</span><span class="w"> </span><span class="n">tag_for_under_age_of_consent</span><span class="p">:</span><span class="w"> </span><span class="nb nb-Type">int</span><span class="w"> </span><span class="c1"># Matches values from TagForUnderAgeOfConsent enum</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">var</span><span class="w"> </span><span class="n">tag_for_under_age_of_consent</span><span class="p">:</span><span class="w"> </span><span class="nb nb-Type">int</span><span class="w"> </span><span class="c1"># Matches values from TagForUnderAgeOfConsent enum</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">public</span><span class="w"> </span><span class="n">TagForUnderAgeOfConsent</span><span class="w"> </span><span class="n">UnderAgeOfConsent</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">public</span><span class="w"> </span><span class="n">TagForUnderAgeOfConsent</span><span class="w"> </span><span class="n">UnderAgeOfConsent</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 </code></pre></div>
 </div>
 </div>
 </div>
 <h3 id="test_device_ids-testdeviceids"><code>test_device_ids</code> / <code>TestDeviceIds</code></h3>
 <p>A list of test device IDs to receive test ads.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">GDScript</label><label for="__tabbed_6_2">C#</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">GDScript</label><label for="__tabbed_7_2">C#</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">var</span><span class="w"> </span><span class="n">test_device_ids</span><span class="p">:</span><span class="w"> </span><span class="nb nb-Type">Array</span><span class="p">[</span><span class="nb nb-Type">String</span><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">var</span><span class="w"> </span><span class="n">test_device_ids</span><span class="p">:</span><span class="w"> </span><span class="nb nb-Type">Array</span><span class="p">[</span><span class="nb nb-Type">String</span><span class="p">]</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">public</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">TestDeviceIds</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">public</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">TestDeviceIds</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 </code></pre></div>
 </div>
 </div>
