@@ -23,6 +23,28 @@
 #import "PoingGodotAdMobBidMachine.h"
 #import <BidMachine/BidMachine-Swift.h>
 
+@interface PoingBidMachineConsentProvider : NSObject <BidMachineConsentProvider>
+@property (nonatomic, strong, nullable) NSNumber *coppa;
+@property (nonatomic, strong, nullable) NSNumber *gdprApplies;
+@property (nonatomic, strong, nullable) NSNumber *gdprConsent;
+@property (nonatomic, strong, nullable) NSNumber *nonPersonalized;
+@property (nonatomic, copy, nullable) NSString *gppString;
+@property (nonatomic, copy, nullable) NSArray<NSNumber *> *gppSids;
+@end
+
+@implementation PoingBidMachineConsentProvider
+@end
+
+static NSNumber *s_gdprApplies = nil;
+static NSNumber *s_gdprConsent = nil;
+
+static void apply_bidmachine_consent_provider() {
+    PoingBidMachineConsentProvider *provider = [[PoingBidMachineConsentProvider alloc] init];
+    provider.gdprApplies = s_gdprApplies;
+    provider.gdprConsent = s_gdprConsent;
+    BidMachineSdk.consentProvider = provider;
+}
+
 PoingGodotAdMobBidMachine *PoingGodotAdMobBidMachine::instance = NULL;
 
 PoingGodotAdMobBidMachine::PoingGodotAdMobBidMachine() {
@@ -42,25 +64,20 @@ PoingGodotAdMobBidMachine *PoingGodotAdMobBidMachine::get_singleton() {
 }
 
 void PoingGodotAdMobBidMachine::set_subject_to_gdpr(bool subject_to_gdpr) {
-    [[BidMachineSdk shared].regulationInfo populate:^(id<BidMachineRegulationInfoBuilderProtocol> builder) {
-        [builder withGDPRZone:subject_to_gdpr];
-    }];
+    s_gdprApplies = @(subject_to_gdpr);
+    apply_bidmachine_consent_provider();
     NSLog(@"set bidmachine subject to gdpr: %d", subject_to_gdpr);
 }
 
 void PoingGodotAdMobBidMachine::set_consent_status(bool consent_status) {
-    [[BidMachineSdk shared].regulationInfo populate:^(id<BidMachineRegulationInfoBuilderProtocol> builder) {
-        [builder withGDPRConsent:consent_status];
-    }];
+    s_gdprConsent = @(consent_status);
+    apply_bidmachine_consent_provider();
     NSLog(@"set bidmachine consent status: %d", consent_status);
 }
 
 void PoingGodotAdMobBidMachine::set_us_privacy_string(String us_privacy_string) {
-    NSString *usPrivacyString = [NSString stringWithUTF8String:us_privacy_string.utf8().get_data()];
-    [[BidMachineSdk shared].regulationInfo populate:^(id<BidMachineRegulationInfoBuilderProtocol> builder) {
-        [builder withUSPrivacyString:usPrivacyString];
-    }];
-    NSLog(@"set bidmachine us privacy string: %@", usPrivacyString);
+    // US Privacy string setter was removed in BidMachine SDK 4.0.0.
+    NSLog(@"Warning: set_us_privacy_string is no longer supported in BidMachine SDK 4.0.0");
 }
 
 void PoingGodotAdMobBidMachine::_bind_methods() {
