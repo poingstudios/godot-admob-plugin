@@ -21,29 +21,7 @@
 // SOFTWARE.
 
 #import "PoingGodotAdMobBidMachine.h"
-#import <BidMachine/BidMachine-Swift.h>
-
-@interface PoingBidMachineConsentProvider : NSObject <BidMachineConsentProvider>
-@property (nonatomic, strong, nullable) NSNumber *coppa;
-@property (nonatomic, strong, nullable) NSNumber *gdprApplies;
-@property (nonatomic, strong, nullable) NSNumber *gdprConsent;
-@property (nonatomic, strong, nullable) NSNumber *nonPersonalized;
-@property (nonatomic, copy, nullable) NSString *gppString;
-@property (nonatomic, copy, nullable) NSArray<NSNumber *> *gppSids;
-@end
-
-@implementation PoingBidMachineConsentProvider
-@end
-
-static NSNumber *s_gdprApplies = nil;
-static NSNumber *s_gdprConsent = nil;
-
-static void apply_bidmachine_consent_provider() {
-    PoingBidMachineConsentProvider *provider = [[PoingBidMachineConsentProvider alloc] init];
-    provider.gdprApplies = s_gdprApplies;
-    provider.gdprConsent = s_gdprConsent;
-    BidMachineSdk.consentProvider = provider;
-}
+#import "BidMachinePoingConsentProvider.h"
 
 PoingGodotAdMobBidMachine *PoingGodotAdMobBidMachine::instance = NULL;
 
@@ -51,6 +29,11 @@ PoingGodotAdMobBidMachine::PoingGodotAdMobBidMachine() {
     ERR_FAIL_COND(instance != NULL);
     
     instance = this;
+    consent_provider = [[BidMachinePoingConsentProvider alloc] init];
+}
+
+void PoingGodotAdMobBidMachine::apply_consent_provider() {
+    BidMachineSdk.consentProvider = consent_provider;
 }
 
 PoingGodotAdMobBidMachine::~PoingGodotAdMobBidMachine() {
@@ -64,14 +47,14 @@ PoingGodotAdMobBidMachine *PoingGodotAdMobBidMachine::get_singleton() {
 }
 
 void PoingGodotAdMobBidMachine::set_subject_to_gdpr(bool subject_to_gdpr) {
-    s_gdprApplies = @(subject_to_gdpr);
-    apply_bidmachine_consent_provider();
+    consent_provider.gdprApplies = @(subject_to_gdpr);
+    apply_consent_provider();
     NSLog(@"set bidmachine subject to gdpr: %d", subject_to_gdpr);
 }
 
 void PoingGodotAdMobBidMachine::set_consent_status(bool consent_status) {
-    s_gdprConsent = @(consent_status);
-    apply_bidmachine_consent_provider();
+    consent_provider.gdprConsent = @(consent_status);
+    apply_consent_provider();
     NSLog(@"set bidmachine consent status: %d", consent_status);
 }
 
