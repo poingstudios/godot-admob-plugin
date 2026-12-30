@@ -58,13 +58,20 @@ void PoingGodotAdMobBidMachine::set_consent_status(bool consent_status) {
     NSLog(@"set bidmachine consent status: %d", consent_status);
 }
 
-void PoingGodotAdMobBidMachine::set_us_privacy_string(String us_privacy_string) {
-    // US Privacy string setter was removed in BidMachine SDK 4.0.0.
-    NSLog(@"Warning: set_us_privacy_string is no longer supported in BidMachine SDK 4.0.0");
+void PoingGodotAdMobBidMachine::set_gpp(String gpp_string, PackedInt32Array gpp_sids) {
+    NSString *gppStringNS = [NSString stringWithUTF8String:gpp_string.utf8().get_data()];
+    NSMutableArray<NSNumber *> *gppSidsArray = [NSMutableArray arrayWithCapacity:gpp_sids.size()];
+    for (int i = 0; i < gpp_sids.size(); i++) {
+        [gppSidsArray addObject:@(gpp_sids[i])];
+    }
+    consent_provider.gppString = gppStringNS;
+    consent_provider.gppSids = gppSidsArray;
+    apply_consent_provider();
+    NSLog(@"set bidmachine gpp: %@ sids: %@", gppStringNS, gppSidsArray);
 }
 
 void PoingGodotAdMobBidMachine::_bind_methods() {
     ClassDB::bind_method(D_METHOD("set_subject_to_gdpr"), &PoingGodotAdMobBidMachine::set_subject_to_gdpr);
     ClassDB::bind_method(D_METHOD("set_consent_status"), &PoingGodotAdMobBidMachine::set_consent_status);
-    ClassDB::bind_method(D_METHOD("set_us_privacy_string"), &PoingGodotAdMobBidMachine::set_us_privacy_string);
+    ClassDB::bind_method(D_METHOD("set_gpp"), &PoingGodotAdMobBidMachine::set_gpp);
 }

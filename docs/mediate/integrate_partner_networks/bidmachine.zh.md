@@ -79,17 +79,20 @@ we recommend following the tutorial for [Android](https://developers.google.com/
     BidMachine.SetConsentStatus(true);
     ```
 
-### CCPA
-为了遵守 CCPA，您可以设置美国隐私字符串（U.S. Privacy String）。以下示例代码显示了如何将此信息传递给 BidMachine SDK：
+### GPP（美国隐私 / 多地区）
+
+> `set_us_privacy_string` / `SetUsPrivacyString` 已在 BidMachine SDK 4.0.0 中移除，改为使用 IAB GPP。使用 CMP（如 Google UMP）的应用会自动从 `SharedPreferences`（Android）/ `UserDefaults`（iOS）读取 TCF v2、GPP 和旧版美国隐私值。
+
+要手动将 IAB GPP 字符串和分区 ID 传递给 BidMachine SDK，请使用以下代码：
 
 === "GDScript"
 
     ```gdscript
-    BidMachine.set_us_privacy_string("1YNN")
+    BidMachine.set_gpp("DBABMA~CPXxRfAPXxRfAAfKABENB-CgAAAAAAAAAAYgAAAAAAAA", PackedInt32Array([2]))
     ```
 
 === "C#"
 
     ```csharp
-    BidMachine.SetUsPrivacyString("1YNN");
+    BidMachine.SetGpp("DBABMA~CPXxRfAPXxRfAAfKABENB-CgAAAAAAAAAAYgAAAAAAAA", new int[] { 2 });
     ```

@@ -79,17 +79,20 @@ BidMachine SDK に GDPR 同意情報を渡すには、次のコードを使用�
     BidMachine.SetConsentStatus(true);
     ```
 
-### CCPA
-CCPA を遵守するために、米国プライバシー文字列（U.S. Privacy String）を設定することができます。以下のサンプルコードは、この情報を BidMachine SDK に渡す方法を示しています。
+### GPP (米国プライバシー / マルチリージョン)
+
+> `set_us_privacy_string` / `SetUsPrivacyString` は BidMachine SDK 4.0.0 で廃止・削除され、IAB GPP に置き換えられました。CMP（Google UMP など）を使用するアプリでは、TCF v2、GPP、および従来の米国プライバシー値が `SharedPreferences`（Android）/ `UserDefaults`（iOS）から自動的に読み取られます。
+
+IAB GPP 文字列とセクション ID を BidMachine SDK に手動で渡すには、次のコードを使用します。
 
 === "GDScript"
 
     ```gdscript
-    BidMachine.set_us_privacy_string("1YNN")
+    BidMachine.set_gpp("DBABMA~CPXxRfAPXxRfAAfKABENB-CgAAAAAAAAAAYgAAAAAAAA", PackedInt32Array([2]))
     ```
 
 === "C#"
 
     ```csharp
-    BidMachine.SetUsPrivacyString("1YNN");
+    BidMachine.SetGpp("DBABMA~CPXxRfAPXxRfAAfKABENB-CgAAAAAAAAAAYgAAAAAAAA", new int[] { 2 });
     ```

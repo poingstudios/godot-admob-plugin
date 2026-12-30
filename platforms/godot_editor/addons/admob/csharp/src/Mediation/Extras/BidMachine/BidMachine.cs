@@ -41,9 +41,9 @@ namespace PoingStudios.AdMob.Mediation.Extras.BidMachine
             _plugin?.Call("set_consent_status", consentStatus);
         }
 
-        public static void SetUsPrivacyString(string usPrivacyString)
+        public static void SetGpp(string gppString, int[] gppSids)
         {
-            _plugin?.Call("set_us_privacy_string", usPrivacyString);
+            _plugin?.Call("set_gpp", gppString, gppSids);
         }
     }
 }

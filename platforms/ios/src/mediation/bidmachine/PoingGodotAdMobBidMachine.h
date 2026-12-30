@@ -42,7 +42,7 @@ class PoingGodotAdMobBidMachine : public Object {
 public:
     void set_subject_to_gdpr(bool subject_to_gdpr);
     void set_consent_status(bool consent_status);
-    void set_us_privacy_string(String us_privacy_string);
+    void set_gpp(String gpp_string, PackedInt32Array gpp_sids);
 
     static PoingGodotAdMobBidMachine *get_singleton();
 

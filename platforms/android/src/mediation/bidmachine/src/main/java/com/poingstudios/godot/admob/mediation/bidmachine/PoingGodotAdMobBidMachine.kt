@@ -32,6 +32,8 @@ import org.godotengine.godot.plugin.UsedByGodot
 class PoingGodotAdMobBidMachine(godot: Godot?) : org.godotengine.godot.plugin.GodotPlugin(godot) {
     private var gdprApplies: Boolean? = null
     private var gdprConsent: Boolean? = null
+    private var gppString: String? = null
+    private var gppSids: List<Int>? = null
 
     override fun getPluginName(): String {
         return this::class.simpleName.toString()
@@ -41,6 +43,8 @@ class PoingGodotAdMobBidMachine(godot: Godot?) : org.godotengine.godot.plugin.Go
         val builder = ConsentData.Builder()
         gdprApplies?.let { builder.setGdprApplies(it) }
         gdprConsent?.let { builder.setGdprConsent(it) }
+        gppString?.let { builder.setGppString(it) }
+        gppSids?.let { builder.setGppSids(it) }
         BidMachine.setConsentData(builder.build())
     }
 
@@ -57,7 +61,9 @@ class PoingGodotAdMobBidMachine(godot: Godot?) : org.godotengine.godot.plugin.Go
     }
 
     @UsedByGodot
-    fun set_us_privacy_string(usPrivacyString: String) {
-        // US Privacy string setter was removed in BidMachine SDK 4.0.0.
+    fun set_gpp(gppString: String, gppSids: IntArray) {
+        this.gppString = gppString
+        this.gppSids = gppSids.toList()
+        applyConsentData()
     }
 }

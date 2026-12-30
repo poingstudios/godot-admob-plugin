@@ -181,7 +181,7 @@ public partial class MainCSharpExample : Control, ISampleLogger
 		// BidMachine setup example
 		BidMachine.SetSubjectToGdpr(true);
 		BidMachine.SetConsentStatus(true);
-		BidMachine.SetUsPrivacyString("1YNN");
+		BidMachine.SetGpp("DBABMA~CPXxRfAPXxRfAAfKABENB-CgAAAAAAAAAAYgAAAAAAAA", new int[] { 2 });
 
 		// Unity Ads setup example
 		UnityAds.SetConsent(true);
