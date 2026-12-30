@@ -27,6 +27,8 @@
 #include "core/object/class_db.h"
 #include "core/version.h"
 
+@class BidMachinePoingConsentProvider;
+
 class PoingGodotAdMobBidMachine : public Object {
 
     GDCLASS(PoingGodotAdMobBidMachine, Object);
@@ -34,10 +36,13 @@ class PoingGodotAdMobBidMachine : public Object {
     static PoingGodotAdMobBidMachine *instance;
     static void _bind_methods();
 
+    BidMachinePoingConsentProvider *consent_provider;
+    void apply_consent_provider();
+
 public:
     void set_subject_to_gdpr(bool subject_to_gdpr);
     void set_consent_status(bool consent_status);
-    void set_us_privacy_string(String us_privacy_string);
+    void set_gpp(String gpp_string, PackedInt32Array gpp_sids);
 
     static PoingGodotAdMobBidMachine *get_singleton();
 

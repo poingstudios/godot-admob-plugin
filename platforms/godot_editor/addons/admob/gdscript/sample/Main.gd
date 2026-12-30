@@ -153,7 +153,7 @@ func _setup_mediation_adapters() -> void:
 	# BidMachine setup example
 	BidMachine.set_subject_to_gdpr(true)
 	BidMachine.set_consent_status(true)
-	BidMachine.set_us_privacy_string("1YNN")
+	BidMachine.set_gpp("DBABMA~CPXxRfAPXxRfAAfKABENB-CgAAAAAAAAAAYgAAAAAAAA", PackedInt32Array([2]))
 
 	# Unity Ads setup example
 	UnityAds.set_consent(true)

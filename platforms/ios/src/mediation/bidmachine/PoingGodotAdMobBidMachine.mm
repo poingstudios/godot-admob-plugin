@@ -21,7 +21,7 @@
 // SOFTWARE.
 
 #import "PoingGodotAdMobBidMachine.h"
-#import <BidMachine/BidMachine-Swift.h>
+#import "BidMachinePoingConsentProvider.h"
 
 PoingGodotAdMobBidMachine *PoingGodotAdMobBidMachine::instance = NULL;
 
@@ -29,6 +29,11 @@ PoingGodotAdMobBidMachine::PoingGodotAdMobBidMachine() {
     ERR_FAIL_COND(instance != NULL);
     
     instance = this;
+    consent_provider = [[BidMachinePoingConsentProvider alloc] init];
+}
+
+void PoingGodotAdMobBidMachine::apply_consent_provider() {
+    BidMachineSdk.consentProvider = consent_provider;
 }
 
 PoingGodotAdMobBidMachine::~PoingGodotAdMobBidMachine() {
@@ -42,29 +47,31 @@ PoingGodotAdMobBidMachine *PoingGodotAdMobBidMachine::get_singleton() {
 }
 
 void PoingGodotAdMobBidMachine::set_subject_to_gdpr(bool subject_to_gdpr) {
-    [[BidMachineSdk shared].regulationInfo populate:^(id<BidMachineRegulationInfoBuilderProtocol> builder) {
-        [builder withGDPRZone:subject_to_gdpr];
-    }];
+    consent_provider.gdprApplies = @(subject_to_gdpr);
+    apply_consent_provider();
     NSLog(@"set bidmachine subject to gdpr: %d", subject_to_gdpr);
 }
 
 void PoingGodotAdMobBidMachine::set_consent_status(bool consent_status) {
-    [[BidMachineSdk shared].regulationInfo populate:^(id<BidMachineRegulationInfoBuilderProtocol> builder) {
-        [builder withGDPRConsent:consent_status];
-    }];
+    consent_provider.gdprConsent = @(consent_status);
+    apply_consent_provider();
     NSLog(@"set bidmachine consent status: %d", consent_status);
 }
 
-void PoingGodotAdMobBidMachine::set_us_privacy_string(String us_privacy_string) {
-    NSString *usPrivacyString = [NSString stringWithUTF8String:us_privacy_string.utf8().get_data()];
-    [[BidMachineSdk shared].regulationInfo populate:^(id<BidMachineRegulationInfoBuilderProtocol> builder) {
-        [builder withUSPrivacyString:usPrivacyString];
-    }];
-    NSLog(@"set bidmachine us privacy string: %@", usPrivacyString);
+void PoingGodotAdMobBidMachine::set_gpp(String gpp_string, PackedInt32Array gpp_sids) {
+    NSString *gppStringNS = [NSString stringWithUTF8String:gpp_string.utf8().get_data()];
+    NSMutableArray<NSNumber *> *gppSidsArray = [NSMutableArray arrayWithCapacity:gpp_sids.size()];
+    for (int i = 0; i < gpp_sids.size(); i++) {
+        [gppSidsArray addObject:@(gpp_sids[i])];
+    }
+    consent_provider.gppString = gppStringNS;
+    consent_provider.gppSids = gppSidsArray;
+    apply_consent_provider();
+    NSLog(@"set bidmachine gpp: %@ sids: %@", gppStringNS, gppSidsArray);
 }
 
 void PoingGodotAdMobBidMachine::_bind_methods() {
     ClassDB::bind_method(D_METHOD("set_subject_to_gdpr"), &PoingGodotAdMobBidMachine::set_subject_to_gdpr);
     ClassDB::bind_method(D_METHOD("set_consent_status"), &PoingGodotAdMobBidMachine::set_consent_status);
-    ClassDB::bind_method(D_METHOD("set_us_privacy_string"), &PoingGodotAdMobBidMachine::set_us_privacy_string);
+    ClassDB::bind_method(D_METHOD("set_gpp"), &PoingGodotAdMobBidMachine::set_gpp);
 }

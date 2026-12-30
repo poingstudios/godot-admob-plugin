@@ -36,6 +36,6 @@ static func set_consent_status(consent_status: bool) -> void:
 		_plugin.set_consent_status(consent_status)
 
 
-static func set_us_privacy_string(us_privacy_string: String) -> void:
+static func set_gpp(gpp_string: String, gpp_sids: PackedInt32Array) -> void:
 	if _plugin:
-		_plugin.set_us_privacy_string(us_privacy_string)
+		_plugin.set_gpp(gpp_string, gpp_sids)

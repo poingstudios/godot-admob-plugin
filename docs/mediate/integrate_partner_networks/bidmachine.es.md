@@ -79,17 +79,20 @@ Para pasar información de consentimiento del RGPD al SDK de BidMachine, utilice
     BidMachine.SetConsentStatus(true);
     ```
 
-### CCPA
-Para cumplir con la CCPA, puede configurar la cadena de privacidad de EE. UU. El siguiente código de muestra muestra cómo pasar esta información al SDK de BidMachine:
+### GPP (Privacidad de EE. UU. / Multirregión)
+
+> `set_us_privacy_string` / `SetUsPrivacyString` se eliminó en BidMachine SDK 4.0.0 en favor de IAB GPP. Las aplicaciones que utilizan un CMP (como Google UMP) leen automáticamente los valores de TCF v2, GPP y la privacidad heredada de EE. UU. desde `SharedPreferences` (Android) / `UserDefaults` (iOS).
+
+Para pasar manualmente una cadena IAB GPP y los IDs de sección al SDK de BidMachine:
 
 === "GDScript"
 
     ```gdscript
-    BidMachine.set_us_privacy_string("1YNN")
+    BidMachine.set_gpp("DBABMA~CPXxRfAPXxRfAAfKABENB-CgAAAAAAAAAAYgAAAAAAAA", PackedInt32Array([2]))
     ```
 
 === "C#"
 
     ```csharp
-    BidMachine.SetUsPrivacyString("1YNN");
+    BidMachine.SetGpp("DBABMA~CPXxRfAPXxRfAAfKABENB-CgAAAAAAAAAAYgAAAAAAAA", new int[] { 2 });
     ```
